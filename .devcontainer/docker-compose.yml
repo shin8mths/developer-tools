@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # VSCodeから接続するメインの開発用コンテナ
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+      args:
+        # Dockerfileへ渡すビルド引数（Javaバージョン）
+        VARIANT: "21"
+
+    # ホスト（WSL）のプロジェクトディレクトリをコンテナ内にマウント
+    volumes:
+      - ..:/workspace:cached
+
+    # コンテナが直ちに終了するのを防ぎ、VSCodeからの接続を待機させる
+    command: sleep infinity
+    # 今後DBなどを追加した場合、Webアプリなどのポートをホスト側からアクセス可能にする設定例
+    # ports:
+    #   - "8080:8080" # Spring Bootなどの起動用
+
+    # 【将来の拡張例】PostgreSQLなどのデータベースコンテナを追加する場合
+    # db:
+    #   image: postgres:15
+    #   restart: unless-stopped
+    #   environment:
+    #     POSTGRES_USER: devuser
+    #     POSTGRES_PASSWORD: devpassword
+    #     POSTGRES_DB: devdb
+    #   volumes:
+    #     - postgres-data:/var/lib/postgresql/data
+    #   ports:
+    #     - "5432:5432"
+
+    # volumes:
+    #   postgres-data:
